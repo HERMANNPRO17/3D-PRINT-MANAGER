@@ -24,3 +24,6 @@ In Orders and production, select **Open order** to view confirmed, in-production
 
 ## V3.0.2 — Commercial order
 In Orders and production, open Order details to enter supplier, customer details, expected fulfilment, payment and notes. Print commercial order produces an A4 document with independent numbering, quotation reference, dates, quantities, prices, net total, VAT and grand total. The technical sheet remains separate. Historical orders without saved price details require verification of the original quotation before commercial printing. Numbers are assigned on confirmation of new orders or when saving commercial details for historical orders.
+
+### Commercial A4 quotation
+Quotation printing and HTML export show commercial descriptions, quantities, unit prices, amounts, net total, VAT and grand total. Technical information remains in the application. Confirmed quotations with a saved financial snapshot use that snapshot. Additional commercial details appear when available in the archive.

@@ -405,7 +405,7 @@ function archivioFallimenti(){
  return '<section class="card"><h2>Failed prints</h2>'+(!rows.length?'<p>No failed attempts recorded.</p>':rows.map(r=>'<div class="row"><strong>'+esc(r.Oggetto||r.Parte)+'</strong><p>'+esc(r.Data)+' · '+esc(r.Parte)+' · '+r.Minuti.toFixed(2)+' min · '+r.Bobine.map(b=>'#'+esc(b.Id)+': '+b.Grammi.toFixed(2)+' g').join(' · ')+'</p><p>'+esc(r.Note??'')+' · Internal cost '+euro(r.Costo)+'</p></div>').join(''))+'</section>';
 }
 
-function archive(){return '<section class="card"><h2>Saved quotes</h2>'+btn('Print quote list','print:preventivi')+preventiviOrdinati().map(({preventivo:p,index:i})=>'<div class="row"><strong>'+numeroPreventivo(p.Numero)+' · '+esc(p.Titolo)+'</strong><p>'+esc(p.Cliente)+' · '+esc(p.Data)+' · '+statoPreventivo(p)+' · '+euro(p.Esito?.Totale??0)+'</p>'+btn('Open','open:'+i)+btn('Delete quote','deleteQuote:'+i)+'</div>').join('')+'</section>'+archivioFallimenti()}
+function archive(){return '<section class="card"><h2>Saved quotes</h2>'+btn('Print quote list','print:preventivi')+preventiviOrdinati().map(({preventivo:p,index:i})=>'<div class="row"><strong>'+numeroPreventivo(p.Numero)+' · '+esc(p.Titolo)+'</strong><p>'+esc(p.Cliente)+' · '+esc(p.Data)+' · '+statoPreventivo(p)+' · '+euro(p.Esito?.Totale??0)+'</p>'+btn('Open','open:'+i)+btn(tr('Scheda tecnica','Technical sheet'),'orderDetails:'+i)+btn('Delete quote','deleteQuote:'+i)+'</div>').join('')+'</section>'+archivioFallimenti()}
 const printerFields=[...machine,['Electricity rate (€/kWh)','Tariffa']];
 const costFields=[
  ['Repair budget (€)','BudgetRiparazioni'],['Hours covered by budget','BudgetOre'],
@@ -585,6 +585,7 @@ function dataPreventivo(value){
 }
 function documentoPreventivo(x){
  const saved=q.Esito?.Commerciale, c=q.Stato==='confermato'&&saved?saved:commercialSnapshot(x);
+ if(q.Stato==='confermato'&&!saved&&Math.abs(c.total-Number(q.Esito?.Totale))>0.005)throw Error(tr('Il totale ricalcolato differisce dal preventivo storico. Verificare i prezzi originali.','Recalculated total differs from historical quotation. Verify original prices.'));
  const t=(a,b)=>tr(a,b), cell=v=>'<td>'+esc(v)+'</td>', line=(k,v)=>'<p><b>'+esc(k)+':</b> '+esc(v??'—')+'</p>';
  const parts=orderParts(q), o=q.Ordine??{};
  const rows=c.rows.map((r,i)=>({...r,name:i<parts.length?(parts[i].Origine||t('Componente ','Component ')+(i+1)):r.name}));
@@ -770,7 +771,7 @@ $('#view').addEventListener('click',async e=>{
    case 'print':stampaElenco(i);return;
    case 'calc':showTotal(costs());return;
    case 'pdf':{
-    const x=costs(),page=window.open('','_blank');
+    const x=q.Stato==='confermato'&&q.Esito?.Commerciale?null:costs(),page=window.open('','_blank');
     if(!page)throw Error('Allow the browser to open the print window.');
     try{
      if(!q.Numero){await salvaPreventivo(x);render();showTotal(x)}
@@ -780,7 +781,7 @@ $('#view').addEventListener('click',async e=>{
     }catch(err){page.close();throw err}
     return;
    }
-   case 'export':{const x=costs();if(!q.Numero){await salvaPreventivo(x);render();showTotal(x)}exportQuote(x);return}
+   case 'export':{const x=q.Stato==='confermato'&&q.Esito?.Commerciale?null:costs();if(!q.Numero){await salvaPreventivo(x);render();showTotal(x)}exportQuote(x);return}
    case 'confirmOrder':{
     const result=costs();
     if(!confirm('Confirm this quote as an order? Stock is deducted only when you press Record usage after printing.'))return;
@@ -815,7 +816,7 @@ $('#view').addEventListener('click',async e=>{
     if(q.Numero===target.Numero&&target.Numero||originalQuote&&originalQuote.Titolo===target.Titolo&&originalQuote.Data===target.Data){q=fresh();originalQuote=null}
     msg('Quote deleted.');break;
    }
-   case 'open':if(data.preventivi[n(i)]?.Produzione||orderLegacy(data.preventivi[n(i)])){orderDetails(n(i));return}originalQuote=data.preventivi[n(i)];q={...fresh(),...structuredClone(originalQuote)};tab='quote';break;
+   case 'open':originalQuote=data.preventivi[n(i)];q={...fresh(),...structuredClone(originalQuote)};tab='quote';break;
    case 'backupSpool':{
     const material=p.Materiali[n(j)];
     const primary=data.bobine.find(b=>id(b.Id)===material.Bobina);

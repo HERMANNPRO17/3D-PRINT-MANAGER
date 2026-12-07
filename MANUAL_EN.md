@@ -1,4 +1,4 @@
-# User manual — 3D PRINT MANAGER V3.0
+# User manual — 3D PRINT MANAGER V3.0.1
 **Hermannpro#17** · 7 December 2026
 
 ## Installation and upgrade
@@ -18,3 +18,6 @@ Record service and replacement parts in Maintenance. Review hours and alerts. Ex
 
 ## Limitations
 Manual duplicate merging, production reversal and full estimated-versus-actual cost comparison are not included. Case and whitespace are normalized; inspect similar items manually. No live printer connection.
+
+### Order details
+In Orders and production, select **Open order** to view confirmed, in-production, completed or delivered orders. The details show the saved quotation total, print parts, filament, extras and recorded consumption and hours when available. **Print / PDF** opens a printable summary. **Edit order** is available only before production management begins and when no previous stock issues exist. Viewing does not change inventory.

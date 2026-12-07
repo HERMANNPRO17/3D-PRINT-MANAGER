@@ -1,4 +1,4 @@
-# Manuale utente — 3D PRINT MANAGER V3.0
+# Manuale utente — 3D PRINT MANAGER V3.0.1
 **Hermannpro#17** · 7 dicembre 2026
 
 ## Installazione e aggiornamento
@@ -18,3 +18,6 @@ Registrare interventi e ricambi utilizzati nella sezione Manutenzione. Controlla
 
 ## Limiti
 Unificazione manuale duplicati, storno produzione e confronto completo preventivo/consuntivo non inclusi. Le differenze di maiuscole e spazi sono normalizzate; verificare manualmente gli articoli simili. Nessun collegamento live alla stampante.
+
+### Consultazione ordini
+In Ordini e produzione, selezionare **Apri ordine** per consultare gli ordini confermati, in produzione, completati o consegnati. La scheda mostra il totale salvato, le parti, i filamenti, gli extra e, quando disponibili, i consumi e le ore effettive. **Stampa / PDF** apre il riepilogo stampabile. **Modifica ordine** è disponibile soltanto prima della gestione della produzione e in assenza di scarichi precedenti. La consultazione non modifica le giacenze.

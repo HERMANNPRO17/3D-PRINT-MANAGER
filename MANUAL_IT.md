@@ -24,3 +24,6 @@ In Ordini e produzione, selezionare **Apri ordine** per consultare gli ordini co
 
 ## V3.0.2 — Ordine commerciale
 In Ordini e produzione, aprire Dati ordine per registrare fornitore, dati cliente, evasione prevista, pagamento e note. Stampa ordine commerciale produce un documento A4 con progressivo autonomo, riferimento preventivo, date, quantità, prezzi, imponibile, IVA e totale. La scheda tecnica rimane separata. Gli ordini storici privi del dettaglio economico salvato non possono essere stampati commercialmente senza verifica del preventivo originale. Il progressivo viene assegnato alla conferma dei nuovi ordini o al salvataggio dei dati commerciali degli ordini storici.
+
+### Preventivo commerciale A4
+La stampa e l'esportazione HTML del preventivo mostrano descrizioni commerciali, quantità, prezzi unitari, importi, imponibile, IVA e totale. Le informazioni tecniche rimangono nel gestionale. I preventivi confermati con dettaglio economico salvato utilizzano tale dettaglio. I dati commerciali aggiuntivi sono mostrati se presenti nell'archivio.

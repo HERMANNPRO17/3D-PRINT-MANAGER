@@ -1,4 +1,4 @@
-# 3D PRINT MANAGER V3.0
+# 3D PRINT MANAGER V3.0.1
 
 ![3D PRINT MANAGER — official logo](logo-official.png)
 
@@ -50,7 +50,17 @@ A standalone tool for makers to manage 3D printing costs, quotations, inventory,
 
 No server or account required. Data stays in the local browser; there is no cross-device synchronization. Export a backup before upgrading and verify restoration.
 
+## V3.0.1 — Order details / Dettaglio ordini
+
+### Consultazione ordini
+In Ordini e produzione, selezionare **Apri ordine** per consultare gli ordini confermati, in produzione, completati o consegnati. La scheda mostra il totale salvato, le parti, i filamenti, gli extra e, quando disponibili, i consumi e le ore effettive. **Stampa / PDF** apre il riepilogo stampabile. **Modifica ordine** è disponibile soltanto prima della gestione della produzione e in assenza di scarichi precedenti. La consultazione non modifica le giacenze.
+
+### Order details
+In Orders and production, select **Open order** to view confirmed, in-production, completed or delivered orders. The details show the saved quotation total, print parts, filament, extras and recorded consumption and hours when available. **Print / PDF** opens a printable summary. **Edit order** is available only before production management begins and when no previous stock issues exist. Viewing does not change inventory.
+
 ## Screenshots / Schermate
+
+Screenshots from V3.0 / Schermate della V3.0.
 
 ### Dashboard / Panoramica laboratorio
 

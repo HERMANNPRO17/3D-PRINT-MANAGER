@@ -1,4 +1,4 @@
-# User manual — 3D PRINT MANAGER V3.0.1
+# User manual — 3D PRINT MANAGER V3.0.2
 **Hermannpro#17** · 7 December 2026
 
 ## Installation and upgrade
@@ -21,3 +21,6 @@ Manual duplicate merging, production reversal and full estimated-versus-actual c
 
 ### Order details
 In Orders and production, select **Open order** to view confirmed, in-production, completed or delivered orders. The details show the saved quotation total, print parts, filament, extras and recorded consumption and hours when available. **Print / PDF** opens a printable summary. **Edit order** is available only before production management begins and when no previous stock issues exist. Viewing does not change inventory.
+
+## V3.0.2 — Commercial order
+In Orders and production, open Order details to enter supplier, customer details, expected fulfilment, payment and notes. Print commercial order produces an A4 document with independent numbering, quotation reference, dates, quantities, prices, net total, VAT and grand total. The technical sheet remains separate. Historical orders without saved price details require verification of the original quotation before commercial printing. Numbers are assigned on confirmation of new orders or when saving commercial details for historical orders.

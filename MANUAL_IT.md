@@ -35,4 +35,4 @@ In Preventivi salvati, scegliere Duplica preventivo e confermare. Si apre una nu
 Per preventivi precedenti senza dettaglio commerciale, selezionare Recupera prezzi storici. Il programma ricalcola le righe e richiede conferma esplicita solo se il totale coincide con quello salvato. I prezzi ricostruiti non sono prezzi storici certificati. In caso di differenza il recupero è bloccato; verificare i dati originali. Nessun movimento di magazzino viene generato.
 
 ### Stati degli ordini
-Ordini e produzione offre filtri con contatori: Tutti, In lavorazione, Sospesi, Evasi ed Eliminati. Le bozze restano nei preventivi. Sospendi e Riprendi conservano lo stato produttivo; Elimina ordine annulla senza cancellare lo storico o restituire consumi già registrati. Gli ordini consegnati sono classificati come evasi.
+Ordini e produzione offre filtri con contatori: In lavorazione, Evasi, Sospesi, Annullati e Tutti. Le bozze restano nei preventivi. Sospendi e Riprendi conservano lo stato produttivo; Annulla ordine annulla senza cancellare lo storico o restituire consumi già registrati. Gli ordini consegnati sono classificati come evasi.

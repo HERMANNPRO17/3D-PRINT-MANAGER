@@ -30,3 +30,6 @@ Quotation printing and HTML export show commercial descriptions, quantities, uni
 
 ### Duplicate quote
 In Saved quotes, select Duplicate quote and confirm. A new editable draft opens without the original number, date, order, financial result or consumption history. A new number is assigned on saving; the original quotation and stock remain unchanged. Review prices and availability before confirmation.
+
+### Recover historical prices
+For legacy quotations without commercial details, select Recover historical prices. The application reconstructs lines and requests explicit confirmation only when the total matches the saved total. Reconstructed prices are not verified historical prices. If totals differ, recovery is blocked; verify original data. No stock movement is generated.

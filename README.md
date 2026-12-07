@@ -50,6 +50,40 @@ A standalone tool for makers to manage 3D printing costs, quotations, inventory,
 
 No server or account required. Data stays in the local browser; there is no cross-device synchronization. Export a backup before upgrading and verify restoration.
 
+## Screenshots / Schermate
+
+### Dashboard / Panoramica laboratorio
+
+![Dashboard / Panoramica laboratorio](Screenshot%202026-12-07%20095818.png)
+
+### Cost estimation / Preventivo
+
+![Cost estimation / Preventivo](Screenshot%202026-12-07%20095931.png)
+
+### Orders & production / Ordini e produzione
+
+![Orders & production / Ordini e produzione](Screenshot%202026-12-07%20100034.png)
+
+### Filament inventory / Bobine
+
+![Filament inventory / Bobine](Screenshot%202026-12-07%20100117.png)
+
+### Extra materials / Materiali extra
+
+![Extra materials / Materiali extra](Screenshot%202026-12-07%20100154.png)
+
+### Spare parts / Ricambi
+
+![Spare parts / Ricambi](Screenshot%202026-12-07%20100230.png)
+
+### Scheduled maintenance / Manutenzione
+
+![Scheduled maintenance / Manutenzione](Screenshot%202026-12-07%20100301.png)
+
+### Stock movements / Movimenti
+
+![Stock movements / Movimenti](Screenshot%202026-12-07%20100330.png)
+
 ## Documentation / Documentazione
 
 - [Manuale italiano](MANUAL_IT.md)

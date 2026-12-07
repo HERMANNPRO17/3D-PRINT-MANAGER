@@ -27,3 +27,6 @@ In Ordini e produzione, aprire Dati ordine per registrare fornitore, dati client
 
 ### Preventivo commerciale A4
 La stampa e l'esportazione HTML del preventivo mostrano descrizioni commerciali, quantità, prezzi unitari, importi, imponibile, IVA e totale. Le informazioni tecniche rimangono nel gestionale. I preventivi confermati con dettaglio economico salvato utilizzano tale dettaglio. I dati commerciali aggiuntivi sono mostrati se presenti nell'archivio.
+
+### Duplica preventivo
+In Preventivi salvati, scegliere Duplica preventivo e confermare. Si apre una nuova bozza modificabile, senza numero, data, ordine, esito economico o consumi precedenti. Il numero viene assegnato al salvataggio; il preventivo originale e le giacenze restano invariati. Verificare prezzi e disponibilità prima della conferma.

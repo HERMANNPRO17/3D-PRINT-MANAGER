@@ -1,4 +1,4 @@
-# Manuale utente — 3D PRINT MANAGER V3.0.1
+# Manuale utente — 3D PRINT MANAGER V3.0.2
 **Hermannpro#17** · 7 dicembre 2026
 
 ## Installazione e aggiornamento
@@ -21,3 +21,6 @@ Unificazione manuale duplicati, storno produzione e confronto completo preventiv
 
 ### Consultazione ordini
 In Ordini e produzione, selezionare **Apri ordine** per consultare gli ordini confermati, in produzione, completati o consegnati. La scheda mostra il totale salvato, le parti, i filamenti, gli extra e, quando disponibili, i consumi e le ore effettive. **Stampa / PDF** apre il riepilogo stampabile. **Modifica ordine** è disponibile soltanto prima della gestione della produzione e in assenza di scarichi precedenti. La consultazione non modifica le giacenze.
+
+## V3.0.2 — Ordine commerciale
+In Ordini e produzione, aprire Dati ordine per registrare fornitore, dati cliente, evasione prevista, pagamento e note. Stampa ordine commerciale produce un documento A4 con progressivo autonomo, riferimento preventivo, date, quantità, prezzi, imponibile, IVA e totale. La scheda tecnica rimane separata. Gli ordini storici privi del dettaglio economico salvato non possono essere stampati commercialmente senza verifica del preventivo originale. Il progressivo viene assegnato alla conferma dei nuovi ordini o al salvataggio dei dati commerciali degli ordini storici.

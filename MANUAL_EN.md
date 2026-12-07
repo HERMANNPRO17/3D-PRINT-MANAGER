@@ -35,4 +35,4 @@ In Saved quotes, select Duplicate quote and confirm. A new editable draft opens 
 For legacy quotations without commercial details, select Recover historical prices. The application reconstructs lines and requests explicit confirmation only when the total matches the saved total. Reconstructed prices are not verified historical prices. If totals differ, recovery is blocked; verify original data. No stock movement is generated.
 
 ### Order statuses
-Orders and production offers filters with counts: All, In progress, Suspended, Fulfilled and Cancelled. Drafts remain in quotations. Suspend and Resume preserve production status; Cancel order retains history and does not return recorded consumption. Delivered orders are classified as fulfilled.
+Orders and production offers filters with counts: In progress, Fulfilled, Suspended, Cancelled and All. Drafts remain in quotations. Suspend and Resume preserve production status; Cancel order retains history and does not return recorded consumption. Delivered orders are classified as fulfilled.

@@ -123,3 +123,9 @@ La stampa e l'esportazione HTML del preventivo mostrano descrizioni commerciali,
 
 ### Commercial A4 quotation
 Quotation printing and HTML export show commercial descriptions, quantities, unit prices, amounts, net total, VAT and grand total. Technical information remains in the application. Confirmed quotations with a saved financial snapshot use that snapshot. Additional commercial details appear when available in the archive.
+
+### Duplica preventivo
+In Preventivi salvati, scegliere Duplica preventivo e confermare. Si apre una nuova bozza modificabile, senza numero, data, ordine, esito economico o consumi precedenti. Il numero viene assegnato al salvataggio; il preventivo originale e le giacenze restano invariati. Verificare prezzi e disponibilità prima della conferma.
+
+### Duplicate quote
+In Saved quotes, select Duplicate quote and confirm. A new editable draft opens without the original number, date, order, financial result or consumption history. A new number is assigned on saving; the original quotation and stock remain unchanged. Review prices and availability before confirmation.

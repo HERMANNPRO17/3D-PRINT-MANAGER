@@ -1,0 +1,20 @@
+# Manuale utente — 3D PRINT MANAGER V3.0
+**Hermannpro#17** · 7 dicembre 2026
+
+## Installazione e aggiornamento
+Prima di aggiornare, esportare il backup da Stampanti e dati. Estrarre lo ZIP in una cartella, aprire AVVIA APP.cmd oppure index.html. Per mantenere il collegamento desktop eseguire CREA ICONA DESKTOP.vbs. Se l'archivio non compare, importare il backup. Non cancellare la vecchia cartella prima della verifica. I dati sono locali al browser, non sincronizzati fra dispositivi.
+
+## Configurazione
+In Stampanti e dati impostare profili, potenza, tariffa e costi. In Manutenzione registrare le ore totali e gli intervalli dei componenti. Gli intervalli sono stime modificabili, non prescrizioni del produttore.
+
+## Magazzino
+In Bobine registrare materiale, colore, produttore, peso e prezzo. Il numero progressivo identifica la bobina. In Materiali extra e Ricambi registrare articoli e giacenze, usando i movimenti per carico e scarico. HOME mostra valori e consumi; Movimenti mostra lo storico. Le statistiche dei filamenti sono stime basate sui pesi registrati.
+
+## Preventivi e produzione
+Creare un preventivo, selezionare stampante e bobine, inserire tempi, quantità e componenti. È possibile importare file G-code e 3MF compatibili. Salvare e confermare il preventivo. In Ordini e produzione avviare la produzione, poi completare e scaricare indicando grammi, extra e ore effettivi. Verificare le giacenze e le ore macchina prima della conferma. Registrare la consegna. Non usare anche i vecchi comandi di scarico per lo stesso ordine: la protezione impedisce scarichi ripetuti. Il costo materiali effettivo non equivale al costo totale effettivo.
+
+## Manutenzione e backup
+Registrare interventi e ricambi utilizzati nella sezione Manutenzione. Controllare le ore e gli avvisi. Esportare regolarmente il backup da Stampanti e dati e conservarlo fuori dalla cartella del programma. Verificare il ripristino prima di eliminare copie precedenti.
+
+## Limiti
+Unificazione manuale duplicati, storno produzione e confronto completo preventivo/consuntivo non inclusi. Le differenze di maiuscole e spazi sono normalizzate; verificare manualmente gli articoli simili. Nessun collegamento live alla stampante.

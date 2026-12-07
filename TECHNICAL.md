@@ -1,0 +1,2 @@
+# Technical notes — V3.0
+Author: Hermannpro#17. Static HTML/CSS/JavaScript, Italian and English entry points. No build step. Browser localStorage key: `calcolo-stampa-3d.pubblico.v1` (unchanged from V2.7). Theme preference stored separately. Existing archive schema and production logic retained. Manifest and icons updated. Original license retained (PolyForm Noncommercial 1.0.0). The approved raster logo is included; icon is a cropped derivative. No remote repository changes in this package. The legacy guide is retained for historical reference, not as current instructions.

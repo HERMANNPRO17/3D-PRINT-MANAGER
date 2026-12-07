@@ -405,7 +405,14 @@ function archivioFallimenti(){
  return '<section class="card"><h2>Failed prints</h2>'+(!rows.length?'<p>No failed attempts recorded.</p>':rows.map(r=>'<div class="row"><strong>'+esc(r.Oggetto||r.Parte)+'</strong><p>'+esc(r.Data)+' · '+esc(r.Parte)+' · '+r.Minuti.toFixed(2)+' min · '+r.Bobine.map(b=>'#'+esc(b.Id)+': '+b.Grammi.toFixed(2)+' g').join(' · ')+'</p><p>'+esc(r.Note??'')+' · Internal cost '+euro(r.Costo)+'</p></div>').join(''))+'</section>';
 }
 
-function archive(){return '<section class="card"><h2>Saved quotes</h2>'+btn('Print quote list','print:preventivi')+preventiviOrdinati().map(({preventivo:p,index:i})=>'<div class="row"><strong>'+numeroPreventivo(p.Numero)+' · '+esc(p.Titolo)+'</strong><p>'+esc(p.Cliente)+' · '+esc(p.Data)+' · '+statoPreventivo(p)+' · '+euro(p.Esito?.Totale??0)+'</p>'+btn('Open','open:'+i)+btn(tr('Scheda tecnica','Technical sheet'),'orderDetails:'+i)+btn('Delete quote','deleteQuote:'+i)+'</div>').join('')+'</section>'+archivioFallimenti()}
+function duplicateQuote(source){
+ const copy={...fresh(),...structuredClone(source)};
+ for(const key of ['Numero','Data','DataConferma','Esito','Ordine','Produzione'])delete copy[key];
+ copy.Stato='bozza';
+ for(const p of orderParts(copy)){delete p.ConsumoId;delete p.ConsumoRegistrato;}
+ return copy;
+}
+function archive(){return '<section class="card"><h2>Saved quotes</h2>'+btn('Print quote list','print:preventivi')+preventiviOrdinati().map(({preventivo:p,index:i})=>'<div class="row"><strong>'+numeroPreventivo(p.Numero)+' · '+esc(p.Titolo)+'</strong><p>'+esc(p.Cliente)+' · '+esc(p.Data)+' · '+statoPreventivo(p)+' · '+euro(p.Esito?.Totale??0)+'</p>'+btn('Open','open:'+i)+btn(tr('Scheda tecnica','Technical sheet'),'orderDetails:'+i)+btn(tr('Duplica preventivo','Duplicate quote'),'duplicateQuote:'+i)+btn('Delete quote','deleteQuote:'+i)+'</div>').join('')+'</section>'+archivioFallimenti()}
 const printerFields=[...machine,['Electricity rate (€/kWh)','Tariffa']];
 const costFields=[
  ['Repair budget (€)','BudgetRiparazioni'],['Hours covered by budget','BudgetOre'],
@@ -816,6 +823,7 @@ $('#view').addEventListener('click',async e=>{
     if(q.Numero===target.Numero&&target.Numero||originalQuote&&originalQuote.Titolo===target.Titolo&&originalQuote.Data===target.Data){q=fresh();originalQuote=null}
     msg('Quote deleted.');break;
    }
+   case 'duplicateQuote':{const source=data.preventivi[n(i)];if(!source)throw Error(tr('Preventivo non trovato','Quote not found'));if(!confirm(tr('Creare una nuova bozza dal preventivo selezionato?','Create a new draft from the selected quote?')))return;q=duplicateQuote(source);originalQuote=null;tab='quote';break;}
    case 'open':originalQuote=data.preventivi[n(i)];q={...fresh(),...structuredClone(originalQuote)};tab='quote';break;
    case 'backupSpool':{
     const material=p.Materiali[n(j)];

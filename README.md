@@ -117,3 +117,9 @@ In Ordini e produzione, aprire Dati ordine per registrare fornitore, dati client
 
 ## V3.0.2 — Commercial order
 In Orders and production, open Order details to enter supplier, customer details, expected fulfilment, payment and notes. Print commercial order produces an A4 document with independent numbering, quotation reference, dates, quantities, prices, net total, VAT and grand total. The technical sheet remains separate. Historical orders without saved price details require verification of the original quotation before commercial printing. Numbers are assigned on confirmation of new orders or when saving commercial details for historical orders.
+
+### Preventivo commerciale A4
+La stampa e l'esportazione HTML del preventivo mostrano descrizioni commerciali, quantità, prezzi unitari, importi, imponibile, IVA e totale. Le informazioni tecniche rimangono nel gestionale. I preventivi confermati con dettaglio economico salvato utilizzano tale dettaglio. I dati commerciali aggiuntivi sono mostrati se presenti nell'archivio.
+
+### Commercial A4 quotation
+Quotation printing and HTML export show commercial descriptions, quantities, unit prices, amounts, net total, VAT and grand total. Technical information remains in the application. Confirmed quotations with a saved financial snapshot use that snapshot. Additional commercial details appear when available in the archive.

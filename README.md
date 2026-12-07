@@ -1,4 +1,4 @@
-# 3D PRINT MANAGER V3.0.1
+# 3D PRINT MANAGER V3.0.2
 
 ![3D PRINT MANAGER — official logo](logo-official.png)
 
@@ -50,7 +50,7 @@ A standalone tool for makers to manage 3D printing costs, quotations, inventory,
 
 No server or account required. Data stays in the local browser; there is no cross-device synchronization. Export a backup before upgrading and verify restoration.
 
-## V3.0.1 — Order details / Dettaglio ordini
+## V3.0.2 — Order details / Dettaglio ordini
 
 ### Consultazione ordini
 In Ordini e produzione, selezionare **Apri ordine** per consultare gli ordini confermati, in produzione, completati o consegnati. La scheda mostra il totale salvato, le parti, i filamenti, gli extra e, quando disponibili, i consumi e le ore effettive. **Stampa / PDF** apre il riepilogo stampabile. **Modifica ordine** è disponibile soltanto prima della gestione della produzione e in assenza di scarichi precedenti. La consultazione non modifica le giacenze.
@@ -111,3 +111,9 @@ Nessun collegamento live alle stampanti, unificazione manuale duplicati, storno 
 [PolyForm Noncommercial License 1.0.0](LICENSE) — free for permitted noncommercial use.
 
 © 2026 Hermannpro#17
+
+## V3.0.2 — Ordine commerciale
+In Ordini e produzione, aprire Dati ordine per registrare fornitore, dati cliente, evasione prevista, pagamento e note. Stampa ordine commerciale produce un documento A4 con progressivo autonomo, riferimento preventivo, date, quantità, prezzi, imponibile, IVA e totale. La scheda tecnica rimane separata. Gli ordini storici privi del dettaglio economico salvato non possono essere stampati commercialmente senza verifica del preventivo originale. Il progressivo viene assegnato alla conferma dei nuovi ordini o al salvataggio dei dati commerciali degli ordini storici.
+
+## V3.0.2 — Commercial order
+In Orders and production, open Order details to enter supplier, customer details, expected fulfilment, payment and notes. Print commercial order produces an A4 document with independent numbering, quotation reference, dates, quantities, prices, net total, VAT and grand total. The technical sheet remains separate. Historical orders without saved price details require verification of the original quotation before commercial printing. Numbers are assigned on confirmation of new orders or when saving commercial details for historical orders.

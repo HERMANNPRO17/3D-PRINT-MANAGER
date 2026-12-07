@@ -1,14 +1,69 @@
 # 3D PRINT MANAGER V3.0
 
-![Logo](logo-official.png)
+![3D PRINT MANAGER — official logo](logo-official.png)
 
-**by Hermannpro#17** — Final Release, 7 December 2026.
+**Standalone Edition · by Hermannpro#17 · 7 December 2026**
 
-Gestione preventivi, produzione, filamenti, materiali extra, ricambi e manutenzione. / Quote, production, inventory and maintenance management.
+[Download / Scarica](https://github.com/HERMANNPRO17/3D-PRINT-MANAGER/releases) · [Manuale italiano](MANUAL_IT.md) · [English manual](MANUAL_EN.md) · [License](LICENSE)
+
+## Italiano
+
+Software per gestire costi, preventivi, magazzino, produzione e manutenzione delle stampanti 3D, dedicato ai maker.
+
+| Funzione | Descrizione |
+| --- | --- |
+| Preventivi | Calcolo costi e importazione di G-code e 3MF compatibili |
+| Produzione | Conferma ordine, lavorazione, scarico materiali e consegna |
+| Filamenti | Numerazione permanente delle bobine, pesi e consumi stimati |
+| Magazzino | Materiali extra, ricambi e storico movimenti |
+| Manutenzione | Ore macchina, intervalli modificabili e interventi |
+| Interfaccia | Italiano e inglese, tema chiaro e scuro |
+
+### Installazione
+
+1. Scarica lo ZIP dalla sezione Releases ed estrailo.
+2. Apri `index.html` oppure `AVVIA APP.cmd` su Windows.
+3. Configura stampanti e magazzino.
+4. Esporta regolarmente un backup da Stampanti e dati.
+
+Non richiede server o account. I dati sono locali al browser; non sono sincronizzati fra dispositivi. Prima di aggiornare, esporta un backup e verifica il ripristino.
+
+## English
+
+A standalone tool for makers to manage 3D printing costs, quotations, inventory, production and printer maintenance.
+
+| Feature | Description |
+| --- | --- |
+| Quotations | Cost calculation and compatible G-code and 3MF import |
+| Production | Order confirmation, production, stock issue and delivery |
+| Filaments | Permanent spool IDs, weights and estimated consumption |
+| Inventory | Extras, spare parts and stock movement history |
+| Maintenance | Printer hours, editable service intervals and service records |
+| Interface | Italian and English, light and dark themes |
+
+### Getting started
+
+1. Download and extract the ZIP from Releases.
+2. Open `english.html` in your browser.
+3. Configure printers and inventory.
+4. Export regular backups from Printers and data.
+
+No server or account required. Data stays in the local browser; there is no cross-device synchronization. Export a backup before upgrading and verify restoration.
+
+## Documentation / Documentazione
 
 - [Manuale italiano](MANUAL_IT.md)
-- [English manual](MANUAL_EN.md)
+- [English user manual](MANUAL_EN.md)
 - [Technical notes](TECHNICAL.md)
-- [License](LICENSE)
 
-Extract the ZIP and open `index.html` or `AVVIA APP.cmd` on Windows. Back up the previous archive before upgrading. No server required for local use.
+## Limitations / Limiti
+
+No live printer connection, manual duplicate merging, production reversal or complete estimated-versus-actual cost comparison. Maintenance intervals and filament consumption figures are estimates.
+
+Nessun collegamento live alle stampanti, unificazione manuale duplicati, storno produzione o confronto completo preventivo/consuntivo. Intervalli di manutenzione e consumi dei filamenti sono stime.
+
+## License / Licenza
+
+[PolyForm Noncommercial License 1.0.0](LICENSE) — free for permitted noncommercial use.
+
+© 2026 Hermannpro#17

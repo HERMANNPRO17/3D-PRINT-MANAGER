@@ -584,7 +584,11 @@ function dataPreventivo(value){
  return text;
 }
 function documentoPreventivo(x){
- return '<!doctype html><html lang="it"><meta charset="utf-8"><title>'+esc(q.Titolo)+'</title><style>body{font:17px system-ui;max-width:1000px;margin:40px auto;padding:20px;color:#14243C}table{border-collapse:collapse;width:100%}th,td{padding:12px;text-align:left;border-bottom:1px solid #CBD7EA}td{vertical-align:middle}.foto-parte{display:block;max-width:120px;max-height:92px;margin-bottom:6px}tr{break-inside:avoid}thead th{font-size:16px;background:#e5edf9;border-bottom:2px solid #2857a5}tbody td{padding:15px 12px}tbody tr:nth-child(even){background:#f3f6fb}h1{padding-bottom:14px;border-bottom:3px solid #2857a5}h2{margin-top:28px;border-top:3px solid #2857a5;padding-top:16px}@media print{body{margin:0;max-width:none;padding:0}button{display:none}thead{display:table-header-group}@page{size:A4;margin:14mm}}</style><button onclick="window.print()" style="padding:10px 16px;margin-bottom:20px">Stampa / Salva PDF</button><h1>'+numeroPreventivo(q.Numero)+' · '+esc(q.Titolo)+'</h1><p><strong>Data:</strong> '+esc(dataPreventivo(q.Data))+'</p><p>Preventivo stampa 3D · '+esc(q.Cliente)+'</p><table><thead><tr><th>Voce</th><th>Quantità</th><th>Importo (€)</th></tr></thead><tbody>'+x.rows.map(([a,b,c,foto])=>'<tr><td>'+fotoHtml(foto,a)+esc(a)+'</td><td>'+esc(b)+'</td><td>'+euro(c)+'</td></tr>').join('')+'</tbody></table><p>Imponibile '+euro(x.net)+' · IVA '+euro(x.tax)+'</p><h2>Totale '+euro(x.total)+'</h2><p>'+euro(x.unit)+' per prodotto finito</p></html>';
+ const saved=q.Esito?.Commerciale, c=q.Stato==='confermato'&&saved?saved:commercialSnapshot(x);
+ const t=(a,b)=>tr(a,b), cell=v=>'<td>'+esc(v)+'</td>', line=(k,v)=>'<p><b>'+esc(k)+':</b> '+esc(v??'—')+'</p>';
+ const parts=orderParts(q), o=q.Ordine??{};
+ const rows=c.rows.map((r,i)=>({...r,name:i<parts.length?(parts[i].Origine||t('Componente ','Component ')+(i+1)):r.name}));
+ return '<!doctype html><meta charset="utf-8"><title>'+t('Preventivo','Quotation')+' '+esc(q.Titolo)+'</title><style>@page{size:A4;margin:15mm}body{font:12px Arial;color:#14243c}h1{border-bottom:2px solid #2857a5;padding-bottom:10px}table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid #cbd7ea;text-align:right}th:first-child,td:first-child{text-align:left}tr{break-inside:avoid}aside{text-align:right;break-inside:avoid}p{white-space:pre-wrap}@media print{button{display:none}}thead{display:table-header-group}</style><button onclick="window.print()">'+t('Stampa / PDF','Print / PDF')+'</button><h1>'+t('PREVENTIVO','QUOTATION')+'</h1>'+line(t('Numero preventivo','Quotation number'),q.Numero?numeroPreventivo(q.Numero):t('Bozza non numerata','Unnumbered draft'))+line(t('Data','Date'),dataPreventivo(q.Data))+line(t('Fornitore','Supplier'),o.Fornitore)+line(t('Cliente','Customer'),q.Cliente)+line(t('Dati cliente','Customer details'),o.Cliente)+line(t('Oggetto','Subject'),q.Titolo)+'<table><thead><tr>'+[t('Descrizione','Description'),t('Q.tà','Qty'),t('Prezzo unitario','Unit price'),t('Importo','Amount')].map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+cell(r.name)+cell(r.qty)+cell(Number(r.qty)>0?euro(r.amount/Number(r.qty)):'—')+cell(euro(r.amount))+'</tr>').join('')+'</tbody></table><aside>'+line(t('Imponibile','Net total'),euro(c.net))+line('IVA / VAT ('+q.Iva+'%)',euro(c.tax))+'<h2>'+t('TOTALE PREVENTIVO','QUOTATION TOTAL')+' '+euro(c.total)+'</h2></aside>'+line(t('Pagamento','Payment'),o.Pagamento)+line(t('Note','Notes'),o.Note);
 }
 function exportQuote(x){
  const doc=documentoPreventivo(x);
@@ -910,7 +914,7 @@ function orderLegacy(p,d=data){return !!(d.extraScaricati?.[p.Numero]||orderPart
 function commercialSnapshot(x){
  const rows=x.rows.map(([name,qty,amount])=>({name,qty,amount}));
  const delta=round(x.net-rows.reduce((a,b)=>a+b.amount,0));
- if(delta)rows.push({name:tr('Quota esercizio macchina','Machine operating charge'),qty:1,amount:delta});
+ if(delta)rows.push({name:tr('Servizi di realizzazione','Production services'),qty:1,amount:delta});
  return {rows,net:x.net,tax:x.tax,total:x.total};
 }
 function assignOrder(d,p){

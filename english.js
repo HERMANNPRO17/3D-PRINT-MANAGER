@@ -972,14 +972,14 @@ function orderDetails(i){
  d.querySelector('.order-print').onclick=()=>{const w=window.open('','_blank');if(!w){msg(tr('Consenti le finestre popup','Allow popups'));return}w.document.open();w.document.write('<!doctype html><meta charset="utf-8"><title>'+esc(p.Titolo)+'</title><style>body{font:14px system-ui;margin:24px}hr{border:0;border-top:1px solid #ccc}</style>'+body);w.document.close();w.print()};
  d.showModal();
 }
-let orderFilter='all';
+let orderFilter='active';
 function orderCategory(p){return p.Stato!=='confermato'?'draft':p.StatoGestione==='eliminato'?'deleted':p.StatoGestione==='sospeso'?'paused':p.Produzione?.Stato==='consegnato'?'done':'active'}
 function orderPage(){
- const groups=[['all',tr('Tutti','All')],['active',tr('In lavorazione','In progress')],['paused',tr('Sospesi','Suspended')],['done',tr('Evasi','Fulfilled')],['deleted',tr('Eliminati','Cancelled')]];
+ const groups=[['active',tr('In lavorazione','In progress')],['done',tr('Evasi','Fulfilled')],['paused',tr('Sospesi','Suspended')],['deleted',tr('Annullati','Cancelled')],['all',tr('Tutti','All')]];
  const orders=data.preventivi.map((p,i)=>({p,i,c:orderCategory(p)})).filter(a=>a.c!=='draft');
  return '<section class="card"><h2>'+tr('Ordini e produzione','Orders and production')+'</h2><div class="actions">'+groups.map(([k,l])=>btn(l+' ('+orders.filter(a=>k==='all'||a.c===k).length+')','orderFilter:'+k,orderFilter===k)).join('')+'</div>'+orders.filter(a=>orderFilter==='all'||a.c===orderFilter).map(({p,i,c})=>{
  const s=p.Produzione?.Stato??p.Stato;
- const actions=c==='active'?(s==='completato'?btn(tr('Consegna','Deliver'),'orderDeliver:'+i):orderLegacy(p)?'':(s==='confermato'?btn(tr('Avvia produzione','Start production'),'orderStart:'+i):'')+btn(tr('Completa e scarica','Complete and issue'),'orderComplete:'+i,true))+btn(tr('Sospendi','Suspend'),'orderStatus:'+i+':sospeso')+btn(tr('Elimina ordine','Cancel order'),'orderStatus:'+i+':eliminato'):c==='paused'?btn(tr('Riprendi','Resume'),'orderStatus:'+i+':resume')+btn(tr('Elimina ordine','Cancel order'),'orderStatus:'+i+':eliminato'):'';
+ const actions=c==='active'?(s==='completato'?btn(tr('Consegna','Deliver'),'orderDeliver:'+i):orderLegacy(p)?'':(s==='confermato'?btn(tr('Avvia produzione','Start production'),'orderStart:'+i):'')+btn(tr('Completa e scarica','Complete and issue'),'orderComplete:'+i,true))+btn(tr('Sospendi','Suspend'),'orderStatus:'+i+':sospeso')+btn(tr('Annulla ordine','Cancel order'),'orderStatus:'+i+':eliminato'):c==='paused'?btn(tr('Riprendi','Resume'),'orderStatus:'+i+':resume')+btn(tr('Annulla ordine','Cancel order'),'orderStatus:'+i+':eliminato'):'';
  return '<div class="row"><strong>'+esc(p.Ordine?.Numero?'ORD-'+String(p.Ordine.Numero).padStart(6,'0'):numeroPreventivo(p.Numero))+' · '+esc(p.Titolo)+'</strong><p>'+esc(groups.find(g=>g[0]===c)[1])+' · '+esc(s)+' · '+euro(p.Esito?.Totale??0)+'</p>'+actions+btn(tr('Apri ordine','Open order'),'orderDetails:'+i)+btn(tr('Dati ordine','Order details'),'commercialSettings:'+i)+(!p.Esito?.Commerciale?btn(tr('Recupera prezzi storici','Recover historical prices'),'recoverHistorical:'+i):'')+(p.Ordine?.Numero?btn(tr('Stampa ordine commerciale','Print commercial order'),'commercialPrint:'+i):'')+'</div>';
  }).join('')+'</section>';
 }

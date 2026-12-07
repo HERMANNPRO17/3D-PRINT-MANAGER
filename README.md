@@ -129,3 +129,9 @@ In Preventivi salvati, scegliere Duplica preventivo e confermare. Si apre una nu
 
 ### Duplicate quote
 In Saved quotes, select Duplicate quote and confirm. A new editable draft opens without the original number, date, order, financial result or consumption history. A new number is assigned on saving; the original quotation and stock remain unchanged. Review prices and availability before confirmation.
+
+### Recupera prezzi storici
+Per preventivi precedenti senza dettaglio commerciale, selezionare Recupera prezzi storici. Il programma ricalcola le righe e richiede conferma esplicita solo se il totale coincide con quello salvato. I prezzi ricostruiti non sono prezzi storici certificati. In caso di differenza il recupero è bloccato; verificare i dati originali. Nessun movimento di magazzino viene generato.
+
+### Recover historical prices
+For legacy quotations without commercial details, select Recover historical prices. The application reconstructs lines and requests explicit confirmation only when the total matches the saved total. Reconstructed prices are not verified historical prices. If totals differ, recovery is blocked; verify original data. No stock movement is generated.

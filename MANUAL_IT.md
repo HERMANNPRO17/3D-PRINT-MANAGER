@@ -30,3 +30,6 @@ La stampa e l'esportazione HTML del preventivo mostrano descrizioni commerciali,
 
 ### Duplica preventivo
 In Preventivi salvati, scegliere Duplica preventivo e confermare. Si apre una nuova bozza modificabile, senza numero, data, ordine, esito economico o consumi precedenti. Il numero viene assegnato al salvataggio; il preventivo originale e le giacenze restano invariati. Verificare prezzi e disponibilità prima della conferma.
+
+### Recupera prezzi storici
+Per preventivi precedenti senza dettaglio commerciale, selezionare Recupera prezzi storici. Il programma ricalcola le righe e richiede conferma esplicita solo se il totale coincide con quello salvato. I prezzi ricostruiti non sono prezzi storici certificati. In caso di differenza il recupero è bloccato; verificare i dati originali. Nessun movimento di magazzino viene generato.

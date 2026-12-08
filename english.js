@@ -886,7 +886,7 @@ document.addEventListener('focusout',e=>{
   el.dispatchEvent(new Event('input',{bubbles:true}));
  }
 });
-const versioneApp=document.getElementById('app-version');if(versioneApp)versioneApp.textContent='Version 3.0.0';
+const versioneApp=document.getElementById('app-version');if(versioneApp)versioneApp.textContent='Version 3.0.2';
 const tr=(it,en)=>document.documentElement.lang==='en'?en:it;
 const stockKey=a=>[a.tipo,a.Nome,a.Codice??'',a.Fornitore??''].map(x=>String(x??'').trim().replace(/\s+/g,' ').toLowerCase()).join('|');
 const stockList=t=>articoli(t).filter(a=>!(data.stockHidden??[]).includes(stockKey(a)));

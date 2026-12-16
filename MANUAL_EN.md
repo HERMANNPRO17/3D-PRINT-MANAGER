@@ -36,3 +36,6 @@ For legacy quotations without commercial details, select Recover historical pric
 
 ### Order statuses
 Orders and production offers filters with counts: In progress, Fulfilled, Suspended, Cancelled and All. Drafts remain in quotations. Suspend and Resume preserve production status; Cancel order retains history and does not return recorded consumption. Delivered orders are classified as fulfilled.
+
+### V3.0.3 – Simplified maintenance
+From Printers and data or Maintenance, select Manage maintenance. Enter current hours, date, spare parts from the dropdown, quantities and notes. Link a component counter to record its lifetime and reset it. Multiple parts or routine maintenance without parts are supported. Saving checks stock and updates inventory and history.

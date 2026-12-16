@@ -141,3 +141,9 @@ Ordini e produzione offre filtri con contatori: In lavorazione, Evasi, Sospesi, 
 
 ### Order statuses
 Orders and production offers filters with counts: In progress, Fulfilled, Suspended, Cancelled and All. Drafts remain in quotations. Suspend and Resume preserve production status; Cancel order retains history and does not return recorded consumption. Delivered orders are classified as fulfilled.
+
+### V3.0.3 – Manutenzione semplificata
+Da Stampanti e dati o Manutenzione, scegliere Gestisci manutenzione. Inserire ore attuali, data, ricambi dal menu a tendina, quantità e note. Associare il contatore del componente se si desidera registrarne la durata e azzerarlo. Sono ammessi più ricambi o manutenzione ordinaria senza ricambi. Il salvataggio verifica le giacenze e aggiorna inventario e storico.
+
+### V3.0.3 – Simplified maintenance
+From Printers and data or Maintenance, select Manage maintenance. Enter current hours, date, spare parts from the dropdown, quantities and notes. Link a component counter to record its lifetime and reset it. Multiple parts or routine maintenance without parts are supported. Saving checks stock and updates inventory and history.

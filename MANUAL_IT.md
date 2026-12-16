@@ -36,3 +36,6 @@ Per preventivi precedenti senza dettaglio commerciale, selezionare Recupera prez
 
 ### Stati degli ordini
 Ordini e produzione offre filtri con contatori: In lavorazione, Evasi, Sospesi, Annullati e Tutti. Le bozze restano nei preventivi. Sospendi e Riprendi conservano lo stato produttivo; Annulla ordine annulla senza cancellare lo storico o restituire consumi già registrati. Gli ordini consegnati sono classificati come evasi.
+
+### V3.0.3 – Manutenzione semplificata
+Da Stampanti e dati o Manutenzione, scegliere Gestisci manutenzione. Inserire ore attuali, data, ricambi dal menu a tendina, quantità e note. Associare il contatore del componente se si desidera registrarne la durata e azzerarlo. Sono ammessi più ricambi o manutenzione ordinaria senza ricambi. Il salvataggio verifica le giacenze e aggiorna inventario e storico.
